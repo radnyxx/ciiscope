@@ -49,6 +49,18 @@ def test_unprivileged_success_with_configured_effect_evidence_is_finding():
     assert results.items[0]["status"] == "failed"
 
 
+def test_list_index_success_evidence_is_supported():
+    cfg = config()
+    cfg["tests"]["bfla"][0]["success_evidence_match"] = {"data.0.id": 1}
+    results = Results()
+    response = Response(200, {"data": [{"id": 1}]})
+
+    findings = run_bfla(cfg, API(response), {"user_a": "A"}, results)
+
+    assert len(findings) == 1
+    assert results.items[0]["status"] == "failed"
+
+
 def test_destructive_method_is_skipped_by_default():
     cfg = config()
     cfg["tests"]["bfla"][0]["method"] = "DELETE"

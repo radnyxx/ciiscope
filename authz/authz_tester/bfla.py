@@ -12,9 +12,12 @@ def _matches_json(response, matcher):
     for dotted, expected in matcher.items():
         value = payload
         for part in dotted.split("."):
-            if not isinstance(value, dict) or part not in value:
+            if isinstance(value, dict) and part in value:
+                value = value[part]
+            elif isinstance(value, list) and part.isdecimal() and int(part) < len(value):
+                value = value[int(part)]
+            else:
                 return False
-            value = value[part]
         if value != expected:
             return False
     return True
