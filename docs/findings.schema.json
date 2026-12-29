@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Findings file",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "module", "title", "severity", "target", "evidence", "fix"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^P[123]-[0-9]{3}$" },
+      "module": { "enum": ["surface", "authz", "supply"] },
+      "title": { "type": "string", "minLength": 1 },
+      "severity": { "enum": ["info", "low", "medium", "high", "critical"] },
+      "target": { "type": "string", "minLength": 1 },
+      "evidence": { "type": ["string", "object"] },
+      "fix": { "type": "string" },
+      "category": { "type": "string" },
+      "points": { "type": "integer" }
+    },
+    "additionalProperties": true
+  }
+}

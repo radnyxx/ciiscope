@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Generated results (commit small samples under docs/samples/ instead)
+report/*.json
+report/*.html
+report/*.csv
+
+# Lab apps and downloads (fetch them with the commands in labs/README.md)
+labs/juice-shop/
+labs/crapi/
+labs/vampi/
+*.rar
+*.zip
+
+# Secrets and local settings
+.env
+*.pem
+users.json
+config.yaml
+report/*.md
+creds.txt
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

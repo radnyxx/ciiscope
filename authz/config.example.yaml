@@ -1,0 +1,52 @@
+# Copy to config.yaml and add disposable lab credentials locally.
+base_url: "http://127.0.0.1:3001"
+allowed_hosts:
+  - 127.0.0.1
+  - localhost
+  - ::1
+inventory_path: report/endpoints.json
+timeout_seconds: 10
+report_path: report/authz.json
+login:
+  path: /rest/user/login
+  method: POST
+  username_field: email
+  password_field: password
+  token_json_path: authentication.token
+  auth_header: Authorization
+  auth_scheme: Bearer
+users:
+  user_a:
+    enabled: false
+    username: ""
+    password: ""
+    role: user
+  user_b:
+    enabled: false
+    username: ""
+    password: ""
+    role: user
+  admin:
+    enabled: false
+    username: ""
+    password: ""
+    role: admin
+tests:
+  bola: []
+  bfla: []
+  session:
+    protected_path: /rest/user/whoami
+    response_validation:
+      authenticated_identity_paths:
+        - user.id
+        - user.email
+      expected_anonymous_empty_paths:
+        - user
+    invalid_token: null
+    expired_token: null
+ssrf:
+  candidate_terms: [url, fetch, import, proxy, callback, webhook, image]
+  active_validation: false
+  approved_callback: null
+safety:
+  allow_destructive: false
