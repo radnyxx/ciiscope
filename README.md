@@ -2,7 +2,7 @@
 
 Attack-surface mapping, API authorization testing and supply-chain risk analysis for CII web portals.
 
-Built for the NCIIPC Winter Internship (Problem Statement 3) and validated only against
+Built for the NCIIPC Winter Internship and validated only against
 deliberately vulnerable lab applications.
 
 > **Use only on lab applications you own or are explicitly authorised to test.**
@@ -51,7 +51,7 @@ report/                      generated output (not committed)
 ## Team
 
 surface: Jyoti Rakesh Prasad. authz: Akhand Pratap Singh. supply: Rajasi Rathore.
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how we work together.
+
 
 ## Licence
 
