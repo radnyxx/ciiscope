@@ -81,6 +81,34 @@ Each case specifies `actor`, `path`, `permitted_roles`, `expected_denied_statuse
 
 Non-read methods are skipped unless both `disposable_resource: true` and `safety.allow_destructive: true` are set. Use disposable resources only in an explicitly authorized lab.
 
+### Read-only Juice Shop demonstration
+
+Register a disposable customer account in the currently running local Juice Shop. In
+`authz/config.yaml`, enable `user_b` and enter that account's email and password. Keep
+credentials in this ignored local file; do not commit it. Add this case under `tests.bfla`:
+
+```yaml
+  bfla:
+    - id: BFLA-JS-Users-list
+      title: Customer can read the user list
+      actor: user_b
+      path: /api/Users
+      method: GET
+      permitted_roles: [admin]
+      expected_denied_statuses: [401, 403, 404]
+      expected_allowed_statuses: [200]
+      success_evidence_match:
+        data.0.id: 1
+```
+
+This case is for the deliberately vulnerable, local Juice Shop demonstration only. It
+checks whether a customer can read the seeded user list and confirms the response contains
+the first record's ID. Run `python tools/run_all.py http://127.0.0.1:3001`, then inspect
+`report/authz.json` → `test_summary.tests`: `failed` means the configured unauthorized
+access was confirmed, while `passed` means the endpoint denied the request. The seeded
+record may differ in another lab or Juice Shop setup; verify the response evidence before
+reusing or adapting this case.
+
 ## Session checks
 
 Configure `tests.session.protected_path`. The checker sends a missing token and a malformed token. It can also send controlled `invalid_token` and `expired_token` values. These latter tests remain skipped when no values are configured. Juice Shop's observed anonymous response for `/rest/user/whoami` can be represented by `expected_anonymous_empty_paths: [user]`.
