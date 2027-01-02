@@ -49,11 +49,14 @@ weaker CSP 3; `eval`/`new Function`/remote code 4; obfuscation 3. Total: 1-3 low
 Each module writes its own file in the shared format: `report/surface.json`, `report/authz.json`, `report/supply.json`.
 
 ```
-python tools/merge_reports.py            # reads ./report, writes combined.json and combined.html
+python tools/merge_reports.py            # reads module JSON; writes combined.csv and combined.pdf
 ```
 
 Missing files are skipped, malformed items are listed under "Notes", duplicates are removed and
-findings are sorted by severity. Evidence text is HTML-escaped in the report.
+findings are sorted by severity. The final CSV contains impact, danger, evidence and remediation
+columns. The PDF explains the potential impact of each finding, includes authorization test
+results, and distinguishes unconfirmed SSRF indicators from confirmed findings. Module JSON
+files remain internal pipeline inputs; the merger removes stale combined JSON/HTML outputs.
 
 ## Tests
 

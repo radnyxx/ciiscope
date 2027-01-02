@@ -30,12 +30,30 @@ Start a lab (see [labs/README.md](labs/README.md)), then run everything from the
 ```
 cp authz/config.example.yaml authz/config.yaml
 # Edit base_url to match the lab URL below and configure only disposable lab users/tests.
-python tools/run_all.py http://127.0.0.1:3001 --email you@example.com   # writes report/combined.html
+python tools/run_all.py http://127.0.0.1:3001 --email you@example.com   # writes report/combined.csv and report/combined.pdf
 ```
 
 The runner stops before scanning if its URL differs from `authz/config.yaml`. Keep that
 configuration local; it can contain credentials. The authorization module reports SSRF
 endpoint-name indicators only; it does not send callback payloads or confirm SSRF.
+
+The final merged deliverables are `report/combined.csv` and `report/combined.pdf`. The CSV
+includes impact, danger, evidence, and remediation columns; the PDF explains each finding,
+includes authorization test results, and marks unconfirmed SSRF indicators separately.
+Per-module JSON files are internal pipeline inputs and remain available for interoperability.
+
+## Local GUI
+
+Install the runtime dependencies and launch the Streamlit dashboard from the repository root:
+
+```
+pip install -r requirements.txt
+python -m streamlit run app_fixed.py
+```
+
+The dashboard displays the merged CSV findings and lets you download the CSV and explanatory
+PDF. It still uses per-module JSON files internally for the authorization test summary and
+inter-module pipeline.
 
 ## Layout
 

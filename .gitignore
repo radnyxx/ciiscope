@@ -8,6 +8,8 @@ __pycache__/
 report/*.json
 report/*.html
 report/*.csv
+report/*.pdf
+report/gui_specs/
 
 # Lab apps and downloads (fetch them with the commands in labs/README.md)
 labs/juice-shop/
